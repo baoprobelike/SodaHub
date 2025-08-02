@@ -1,0 +1,274 @@
+local ScreenGui = Instance.new("ScreenGui")
+local Frame = Instance.new("Frame")
+local TextLabel = Instance.new("TextLabel")
+local Infjump = Instance.new("TextLabel")
+local TurnonGodMode = Instance.new("TextButton")
+local TurnOffGodMode = Instance.new("TextButton")
+local TextButton = Instance.new("TextButton")
+local OpenFrame = Instance.new("TextButton")
+
+--Properties:
+
+ScreenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+
+Frame.Parent = ScreenGui
+Frame.BackgroundColor3 = Color3.fromRGB(136, 0, 255)
+Frame.BackgroundTransparency = 0.200
+Frame.BorderColor3 = Color3.fromRGB(0, 0, 0)
+Frame.BorderSizePixel = 0
+Frame.Position = UDim2.new(0.293333322, 0, 0.307213932, 0)
+Frame.Size = UDim2.new(0, 525, 0, 310)
+
+TextLabel.Parent = Frame
+TextLabel.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+TextLabel.BackgroundTransparency = 1.000
+TextLabel.BorderColor3 = Color3.fromRGB(0, 0, 0)
+TextLabel.BorderSizePixel = 0
+TextLabel.Size = UDim2.new(0, 525, 0, 50)
+TextLabel.Font = Enum.Font.FredokaOne
+TextLabel.Text = "Slap Tower"
+TextLabel.TextColor3 = Color3.fromRGB(0, 0, 0)
+TextLabel.TextScaled = true
+TextLabel.TextSize = 14.000
+TextLabel.TextWrapped = true
+
+Infjump.Name = "Infjump"
+Infjump.Parent = Frame
+Infjump.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Infjump.BackgroundTransparency = 1.000
+Infjump.BorderColor3 = Color3.fromRGB(0, 0, 0)
+Infjump.BorderSizePixel = 0
+Infjump.Position = UDim2.new(0, 0, 0.20645161, 0)
+Infjump.Size = UDim2.new(0, 240, 0, 50)
+Infjump.Font = Enum.Font.FredokaOne
+Infjump.Text = "Infinite Jump Mode"
+Infjump.TextColor3 = Color3.fromRGB(0, 0, 0)
+Infjump.TextScaled = true
+Infjump.TextSize = 14.000
+Infjump.TextWrapped = true
+
+TurnonGodMode.Name = "TurnonGodMode"
+TurnonGodMode.Parent = Frame
+TurnonGodMode.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+TurnonGodMode.BorderColor3 = Color3.fromRGB(0, 0, 0)
+TurnonGodMode.BorderSizePixel = 0
+TurnonGodMode.Position = UDim2.new(0, 0, 0.578703284, 0)
+TurnonGodMode.Size = UDim2.new(0, 140, 0, 50)
+TurnonGodMode.Font = Enum.Font.FredokaOne
+TurnonGodMode.Text = "Godmode: ON"
+TurnonGodMode.TextColor3 = Color3.fromRGB(0, 0, 0)
+TurnonGodMode.TextScaled = true
+TurnonGodMode.TextSize = 14.000
+TurnonGodMode.TextWrapped = true
+
+TurnOffGodMode.Name = "TurnOffGodMode"
+TurnOffGodMode.Parent = Frame
+TurnOffGodMode.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+TurnOffGodMode.BorderColor3 = Color3.fromRGB(0, 0, 0)
+TurnOffGodMode.BorderSizePixel = 0
+TurnOffGodMode.Position = UDim2.new(0.265238106, 0, 0.578703284, 0)
+TurnOffGodMode.Size = UDim2.new(0, 140, 0, 50)
+TurnOffGodMode.Font = Enum.Font.FredokaOne
+TurnOffGodMode.Text = "Godmode: OFF"
+TurnOffGodMode.TextColor3 = Color3.fromRGB(0, 0, 0)
+TurnOffGodMode.TextScaled = true
+TurnOffGodMode.TextSize = 14.000
+TurnOffGodMode.TextWrapped = true
+
+TextButton.Parent = Frame
+TextButton.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+TextButton.BackgroundTransparency = 1.000
+TextButton.BorderColor3 = Color3.fromRGB(0, 0, 0)
+TextButton.BorderSizePixel = 0
+TextButton.Position = UDim2.new(0, 0, 0.838709652, 0)
+TextButton.Size = UDim2.new(0, 279, 0, 50)
+TextButton.Font = Enum.Font.FredokaOne
+TextButton.Text = "TP to end"
+TextButton.TextColor3 = Color3.fromRGB(0, 0, 0)
+TextButton.TextScaled = true
+TextButton.TextSize = 14.000
+TextButton.TextWrapped = true
+
+OpenFrame.Name = "OpenFrame"
+OpenFrame.Parent = ScreenGui
+OpenFrame.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+OpenFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
+OpenFrame.BorderSizePixel = 0
+OpenFrame.Position = UDim2.new(0.0233333334, 0, 0.13681592, 0)
+OpenFrame.Size = UDim2.new(0, 51, 0, 50)
+OpenFrame.Font = Enum.Font.SourceSans
+OpenFrame.Text = "Open"
+OpenFrame.TextColor3 = Color3.fromRGB(0, 0, 0)
+OpenFrame.TextScaled = true
+OpenFrame.TextSize = 14.000
+OpenFrame.TextWrapped = true
+
+-- Scripts:
+
+local function UHYUCMV_fake_script() -- Infjump.InfiniteJumpController 
+	local script = Instance.new('LocalScript', Infjump)
+
+	-- Tạo hai nút bấm nếu chưa có
+	local frame = script.Parent
+	local Players = game:GetService("Players")
+	local UserInputService = game:GetService("UserInputService")
+	local LocalPlayer = Players.LocalPlayer
+	
+	-- Tạo nút bật Infinite Jump
+	local enableButton = Instance.new("TextButton")
+	enableButton.Name = "EnableInfiniteJump"
+	enableButton.Size = UDim2.new(0, 150, 0, 40)
+	enableButton.Position = UDim2.new(0, 10, 0, 60)
+	enableButton.Text = "Bật Infinite Jump"
+	enableButton.Parent = frame
+	
+	-- Tạo nút tắt Infinite Jump
+	local disableButton = Instance.new("TextButton")
+	disableButton.Name = "DisableInfiniteJump"
+	disableButton.Size = UDim2.new(0, 150, 0, 40)
+	disableButton.Position = UDim2.new(0, 170, 0, 60)
+	disableButton.Text = "Tắt Infinite Jump"
+	disableButton.Parent = frame
+	
+	local infiniteJumpEnabled = false
+	local connection
+	
+	local function onInput(input, gameProcessed)
+	    if infiniteJumpEnabled and input.UserInputType == Enum.UserInputType.Keyboard and input.KeyCode == Enum.KeyCode.Space then
+	        local character = LocalPlayer.Character
+	        if character then
+	            local humanoid = character:FindFirstChildOfClass("Humanoid")
+	            if humanoid then
+	                humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+	            end
+	        end
+	    end
+	end
+	
+	enableButton.MouseButton1Click:Connect(function()
+	    infiniteJumpEnabled = true
+	    if not connection then
+	        connection = UserInputService.InputBegan:Connect(onInput)
+	    end
+	end)
+	
+	disableButton.MouseButton1Click:Connect(function()
+	    infiniteJumpEnabled = false
+	    if connection then
+	        connection:Disconnect()
+	        connection = nil
+	    end
+	end)
+	
+	-- Nếu muốn, có thể tự động tắt Infinite Jump khi nhân vật respawn
+	LocalPlayer.CharacterAdded:Connect(function()
+	    infiniteJumpEnabled = false
+	    if connection then
+	        connection:Disconnect()
+	        connection = nil
+	    end
+	end)
+	
+	
+end
+coroutine.wrap(UHYUCMV_fake_script)()
+local function UGVPUU_fake_script() -- TurnonGodMode.TurnOnGodModeScript 
+	local script = Instance.new('LocalScript', TurnonGodMode)
+
+	local button = script.Parent
+	local Players = game:GetService("Players")
+	local LocalPlayer = Players.LocalPlayer
+	
+	local godModeConnection
+	
+	button.MouseButton1Click:Connect(function()
+	    if godModeConnection then return end -- Đã bật rồi thì không bật lại
+	    godModeConnection = game:GetService("RunService").RenderStepped:Connect(function()
+	        local character = LocalPlayer.Character
+	        if character then
+	            local humanoid = character:FindFirstChildOfClass("Humanoid")
+	            if humanoid then
+	                if humanoid.Health < humanoid.MaxHealth then
+	                    humanoid.Health = humanoid.MaxHealth
+	                end
+	                humanoid.HealthChanged:Connect(function()
+	                    if humanoid.Health < humanoid.MaxHealth then
+	                        humanoid.Health = humanoid.MaxHealth
+	                    end
+	                end)
+	            end
+	        end
+	    end)
+	end)
+	
+	
+end
+coroutine.wrap(UGVPUU_fake_script)()
+local function UAJPERG_fake_script() -- TurnOffGodMode.TurnOffGodModeScript 
+	local script = Instance.new('LocalScript', TurnOffGodMode)
+
+	local button = script.Parent
+	local Players = game:GetService("Players")
+	local LocalPlayer = Players.LocalPlayer
+	
+	-- Tìm script GodMode ở nút bật để tắt
+	local screenGui = button.Parent
+	local turnOnButton = screenGui:FindFirstChild("TurnonGodMode")
+	if turnOnButton then
+	    local godScript = turnOnButton:FindFirstChildOfClass("LocalScript")
+	    if godScript then
+	        -- Lưu biến connection vào _G để có thể truy cập từ script khác
+	        if _G.GodModeConnection then
+	            _G.GodModeConnection:Disconnect()
+	            _G.GodModeConnection = nil
+	        end
+	    end
+	end
+	
+	button.MouseButton1Click:Connect(function()
+	    -- Tắt GodMode bằng cách ngắt connection nếu có
+	    if _G.GodModeConnection then
+	        _G.GodModeConnection:Disconnect()
+	        _G.GodModeConnection = nil
+	    end
+	end)
+	
+	
+end
+coroutine.wrap(UAJPERG_fake_script)()
+local function QVUQ_fake_script() -- TextButton.TeleportOnButtonClick 
+	local script = Instance.new('LocalScript', TextButton)
+
+	local button = script.Parent
+	
+	button.MouseButton1Click:Connect(function()
+	    local Players = game:GetService("Players")
+	    local LocalPlayer = Players.LocalPlayer
+	    local character = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+	    local hrp = character:FindFirstChild("HumanoidRootPart")
+	    if hrp then
+	        -- Change the coordinates below to your desired teleport location
+			hrp.CFrame = CFrame.new(-186, 772, 51)
+	    end
+	end)
+	
+	
+end
+coroutine.wrap(QVUQ_fake_script)()
+local function PODSLP_fake_script() -- OpenFrame.ToggleFrameVisibleScript 
+	local script = Instance.new('LocalScript', OpenFrame)
+
+	local button = script.Parent
+	local screenGui = button.Parent
+	local frame = screenGui:FindFirstChild("Frame")
+	
+	if frame then
+	    button.MouseButton1Click:Connect(function()
+	        frame.Visible = not frame.Visible
+	    end)
+	end
+	
+	
+end
+coroutine.wrap(PODSLP_fake_script)()
